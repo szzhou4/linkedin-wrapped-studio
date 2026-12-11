@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>LinkedIn Wrapped Studio</title>
+  <style>__STYLES__</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell mast-content">
+      <a class="identity" href="#" aria-label="Wrapped Studio home">
+        <span class="logomark" aria-hidden="true"><i></i><i></i><i></i></span>
+        Wrapped Studio
+      </a>
+      <a class="header-link" href="#export-help">Find your LinkedIn export <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">LINKEDIN WRAPPED</p>
+        <h1 id="intro-title">Your year<br>in posts<span>.</span></h1>
+      </div>
+      <p class="intro-copy">Turn your LinkedIn analytics into a nine-slide carousel, ready to share.</p>
+    </section>
+    <div class="studio">
+      <section class="editor" aria-labelledby="editor-title">
+        <div class="section-title">
+          <h2 id="editor-title">Build your carousel</h2>
+          <button type="button" id="sample" class="text-button">Try the sample</button>
+        </div>
+        <form id="upload-form">
+          <label class="dropzone" id="dropzone" for="workbook">
+            <input required id="workbook" name="workbook" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <span>
+              <strong id="file-title">Choose a LinkedIn export</strong>
+              <span id="file-detail" class="hint">Drag in an .xlsx file or click to browse · up to 4 MB</span>
+            </span>
+          </label>
+          <div class="fields">
+            <label>Display name <small>Optional</small>
+              <input id="name" name="name" maxlength="80" type="text" placeholder="e.g. Alex Rivera">
+            </label>
+            <label>Posting time zone
+              <input id="timezone" name="timezone" maxlength="80" type="text" spellcheck="false" list="timezones" required value="UTC">
+            </label>
+            <datalist id="timezones">
+              <option value="UTC"><option value="America/Los_Angeles"><option value="America/New_York">
+              <option value="America/Chicago"><option value="America/Denver"><option value="America/Sao_Paulo">
+              <option value="Europe/London"><option value="Europe/Paris"><option value="Asia/Kolkata">
+              <option value="Asia/Singapore"><option value="Asia/Tokyo"><option value="Australia/Sydney">
+            </datalist>
+          </div>
+          <fieldset class="palettes">
+            <legend>Carousel palette</legend>
+            <label><input checked name="theme" type="radio" value="maroon">
+              <span class="swatch maroon" aria-hidden="true"></span>Maroon &amp; slate
+            </label>
+            <label><input name="theme" type="radio" value="mint">
+              <span class="swatch mint" aria-hidden="true"></span>Ink &amp; mint
+            </label>
+          </fieldset>
+          <div class="switches"><p class="privacy">Your workbook stays in this browser.</p></div>
+          <button class="primary" id="generate" type="submit">Generate carousel <span aria-hidden="true">→</span></button>
+        </form>
+        <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+      </section>
+      <section class="preview" aria-labelledby="preview-title">
+        <header class="preview-header">
+          <h2 id="preview-title">Carousel preview</h2>
+          <span class="eyebrow">4:5 PORTRAIT</span>
+        </header>
+        <div class="stage" id="stage">
+          <img id="slide" src="__COVER__" width="1080" height="1350" alt="Example LinkedIn Wrapped cover">
+        </div>
+        <div id="preview-caption" class="preview-caption">Example cover</div>
+        <div class="controls" id="controls" hidden>
+          <div class="pager">
+            <button type="button" id="prev" aria-label="Previous slide">←</button>
+            <span id="position" aria-live="polite">1 / 9</span>
+            <button type="button" id="next" aria-label="Next slide">→</button>
+          </div>
+          <a id="pdf" class="download" download="LinkedIn-Wrapped.pdf">PDF ↓</a>
+          <a id="pngs" class="download" download="LinkedIn-Wrapped-PNGs.zip">PNGs ↓</a>
+        </div>
+      </section>
+    </div>
+    <details id="export-help" class="help">
+      <summary>How do I get the right workbook?</summary>
+      <p>In your personal LinkedIn analytics, choose up to a year and use <strong>Export</strong> to download the Excel workbook. The app reads the <strong>ENGAGEMENT</strong> sheet and uses the follower, top-post, and audience sheets when present. Posting windows use times supplied in the workbook. With dates alone, you’ll see the weekday comparison.</p>
+      <p>Post labels and topics are estimated from recognizable words in post links. To supply exact titles, topics, or publish times, add an optional <strong>POST DETAILS</strong> sheet with <strong>Post URL</strong>, <strong>Title</strong>, <strong>Topic</strong>, and <strong>Published At</strong> columns. For publish times use ISO 8601 with a time zone offset, e.g. <code>2026-12-10T09:30:00-08:00</code>.</p>
+      <a href="https://www.linkedin.com/analytics/creator/content/" rel="noreferrer" target="_blank">Open LinkedIn analytics</a>
+    </details>
+  </main>
+  <script>__SCRIPT__</script>
+</body>
+</html>
